@@ -1,3 +1,4 @@
+import { AdminProductImageUpload } from "@/components/admin/admin-product-image-upload";
 import { prisma } from "@/lib/db";
 import { adminCreateProductAction, adminUpdateStockFormAction } from "@/server/actions/admin-actions";
 
@@ -54,10 +55,7 @@ export default async function AdminInventoryPage() {
             Description (optional)
             <textarea name="description" rows={2} className="mt-1 w-full rounded-lg border border-white/10 bg-[#0A0A0A] px-3 py-2 text-sm text-white" />
           </label>
-          <label className="block text-sm text-white/70 sm:col-span-2">
-            Image URL (optional)
-            <input name="imageUrl" className="mt-1 w-full rounded-lg border border-white/10 bg-[#0A0A0A] px-3 py-2 text-sm text-white" />
-          </label>
+          <AdminProductImageUpload name="imageUrl" />
           <label className="block text-sm text-white/70 sm:col-span-2">
             Image alt (optional)
             <input name="imageAlt" className="mt-1 w-full rounded-lg border border-white/10 bg-[#0A0A0A] px-3 py-2 text-sm text-white" />

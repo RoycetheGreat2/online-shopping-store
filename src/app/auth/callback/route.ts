@@ -4,18 +4,18 @@ import { NextResponse } from "next/server";
 
 import { cartService } from "@/server/services/cart.service";
 import { upsertUserFromSupabaseAuth } from "@/server/services/user-sync.service";
-
-const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
-const supabaseKey = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_DEFAULT_KEY;
+import { getSupabasePublicEnv } from "@/utils/supabase/public-env";
 
 export async function GET(request: Request) {
   const { searchParams, origin } = new URL(request.url);
   const code = searchParams.get("code");
   const next = searchParams.get("next") ?? "/collection";
 
-  if (!supabaseUrl || !supabaseKey || !code) {
+  const env = getSupabasePublicEnv();
+  if (!env || !code) {
     return NextResponse.redirect(`${origin}/login?error=auth`);
   }
+  const { url: supabaseUrl, key: supabaseKey } = env;
 
   const cookieStore = await cookies();
   const supabase = createServerClient(supabaseUrl, supabaseKey, {

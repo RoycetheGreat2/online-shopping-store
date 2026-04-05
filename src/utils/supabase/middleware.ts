@@ -1,8 +1,7 @@
 import { createServerClient } from "@supabase/ssr";
 import { type NextRequest, NextResponse } from "next/server";
 
-const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
-const supabaseKey = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_DEFAULT_KEY;
+import { getSupabasePublicEnv } from "@/utils/supabase/public-env";
 
 /**
  * Refreshes the user session and forwards updated auth cookies on the response.
@@ -15,11 +14,12 @@ export async function updateSession(request: NextRequest) {
     },
   });
 
-  if (!supabaseUrl || !supabaseKey) {
+  const env = getSupabasePublicEnv();
+  if (!env) {
     return supabaseResponse;
   }
 
-  const supabase = createServerClient(supabaseUrl, supabaseKey, {
+  const supabase = createServerClient(env.url, env.key, {
     cookies: {
       getAll() {
         return request.cookies.getAll();

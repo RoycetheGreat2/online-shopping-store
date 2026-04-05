@@ -91,6 +91,7 @@ export default async function CartPage() {
           <ul className="space-y-4">
             {lines.map((line) => {
               const img = line.product.images[0];
+              const thumbSrc = img?.url?.trim() || null;
               const maxQty = line.product.inventory?.quantity ?? 0;
               const lineTotalCents = line.product.priceCents * line.quantity;
               const lineTotal = formatMinorUnits(lineTotalCents, line.product.currency);
@@ -102,18 +103,19 @@ export default async function CartPage() {
                 >
                   <Link
                     href={`/products/${line.product.slug}`}
-                    className="relative h-24 w-24 shrink-0 overflow-hidden rounded-xl border border-white/10 bg-[#0A0A0A] md:h-28 md:w-28"
+                    className="relative flex aspect-square h-24 w-24 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-black/10 bg-gray-50 md:h-28 md:w-28"
                   >
-                    {img ? (
+                    {thumbSrc ? (
                       <Image
-                        src={img.url}
-                        alt={img.alt ?? line.product.title}
-                        fill
-                        className="object-cover"
+                        src={thumbSrc}
+                        alt={img?.alt ?? line.product.title}
+                        width={400}
+                        height={400}
+                        className="max-h-full max-w-full object-contain object-center"
                         sizes="112px"
                       />
                     ) : (
-                      <div className="flex h-full items-center justify-center text-[10px] text-white/30">No image</div>
+                      <div className="flex h-full items-center justify-center text-[10px] text-neutral-400">No image</div>
                     )}
                   </Link>
                   <div className="min-w-0 flex-1">

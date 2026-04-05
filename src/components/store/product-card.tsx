@@ -27,25 +27,26 @@ export function ProductCard({
   const price = formatMinorUnits(priceCents, currency);
 
   return (
-    <article className="group flex h-full w-full min-h-[26rem] flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#111111] shadow-[0_20px_50px_rgba(0,0,0,0.35)] transition hover:border-[#D4AF37]/35 md:h-[32rem] md:min-h-[32rem] md:max-h-[32rem]">
+    <article className="group flex h-full w-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#111111] shadow-[0_20px_50px_rgba(0,0,0,0.35)] transition hover:border-[#D4AF37]/35">
       <Link
         href={`/products/${slug}`}
-        className="flex h-full min-h-0 flex-col outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0A0A0A]"
+        className="flex min-h-0 flex-col outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0A0A0A]"
       >
-        <div className="relative min-h-0 flex-1 bg-[#0A0A0A]">
+        <div className="relative flex aspect-square w-full shrink-0 items-center justify-center overflow-hidden bg-gray-50">
           {imageUrl ? (
             <Image
               src={imageUrl}
               alt={imageAlt ?? title}
-              fill
-              className="lux-image-fade object-cover transition duration-700 group-hover:scale-[1.04]"
+              width={800}
+              height={800}
               sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+              className="lux-image-fade max-h-full max-w-full object-contain object-center transition duration-700 group-hover:scale-[1.02]"
             />
           ) : (
-            <div className="flex h-full min-h-[12rem] items-center justify-center text-xs text-white/35">No image</div>
+            <div className="absolute inset-0 flex items-center justify-center text-xs text-white/35">No image</div>
           )}
           {!inStock ? (
-            <span className="absolute left-3 top-3 rounded-full border border-white/10 bg-[#0A0A0A]/90 px-2.5 py-0.5 text-xs font-medium text-white/80 backdrop-blur">
+            <span className="absolute left-3 top-3 rounded-full border border-black/10 bg-white/90 px-2.5 py-0.5 text-xs font-medium text-neutral-800 backdrop-blur">
               Reserved
             </span>
           ) : null}

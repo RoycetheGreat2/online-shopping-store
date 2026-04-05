@@ -1,8 +1,7 @@
 import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
 
-const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
-const supabaseKey = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_DEFAULT_KEY;
+import { getSupabasePublicEnv, missingSupabasePublicEnvMessage } from "@/utils/supabase/public-env";
 
 /**
  * Server Components / Server Actions: Supabase client bound to Next.js cookies.
@@ -10,13 +9,12 @@ const supabaseKey = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_DEFAULT_KEY;
 export async function createClient() {
   const cookieStore = await cookies();
 
-  if (!supabaseUrl || !supabaseKey) {
-    throw new Error(
-      "Missing NEXT_PUBLIC_SUPABASE_URL or NEXT_PUBLIC_SUPABASE_PUBLISHABLE_DEFAULT_KEY",
-    );
+  const env = getSupabasePublicEnv();
+  if (!env) {
+    throw new Error(missingSupabasePublicEnvMessage());
   }
 
-  return createServerClient(supabaseUrl, supabaseKey, {
+  return createServerClient(env.url, env.key, {
     cookies: {
       getAll() {
         return cookieStore.getAll();

@@ -51,12 +51,12 @@ export default async function ProductDetailPage({ params }: Props) {
         <span className="text-white">{product.title}</span>
       </nav>
 
-      <div className="mt-10 grid gap-10 md:grid-cols-[auto_minmax(0,1fr)] md:items-start md:gap-12 lg:gap-14">
-        <div className="flex justify-center md:justify-start">
+      <div className="mt-10 grid grid-cols-1 gap-10 sm:grid-cols-2 sm:items-start sm:gap-8 md:gap-10 lg:gap-14">
+        <div className="min-w-0">
           <ProductHeroImage src={primary?.url ?? null} alt={primary?.alt ?? product.title} />
         </div>
 
-        <div className="flex flex-col">
+        <div className="min-w-0 flex flex-col">
           <p className="text-xs font-semibold uppercase tracking-[0.25em] text-[#D4AF37]/90">Lumen Vault</p>
           <h1 className="mt-3 text-3xl font-semibold tracking-tight text-white md:text-4xl">{product.title}</h1>
           <p className="mt-4 text-3xl font-medium tabular-nums text-[#D4AF37]">{price}</p>

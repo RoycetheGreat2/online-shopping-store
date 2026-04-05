@@ -74,6 +74,7 @@ export default async function CollectionGalleryPage() {
             const price = formatMinorUnits(p.priceCents, p.currency);
             const inStock = (p.inventory?.quantity ?? 0) > 0;
             const reverse = index % 2 === 1;
+            const displaySrc = img?.url?.trim() || null;
 
             return (
               <article
@@ -85,20 +86,21 @@ export default async function CollectionGalleryPage() {
               >
                 <Link
                   href={`/products/${p.slug}`}
-                  className="group relative block h-full min-h-0 outline-none ring-offset-2 ring-offset-[#0A0A0A] focus-visible:ring-2 focus-visible:ring-[#D4AF37]"
+                  className="group relative flex min-h-0 w-full items-center justify-center outline-none ring-offset-2 ring-offset-[#0A0A0A] focus-visible:ring-2 focus-visible:ring-[#D4AF37] md:h-full"
                 >
-                  <div className="relative aspect-video w-full md:aspect-auto md:h-full md:min-h-[20rem]">
-                    {img ? (
+                  <div className="relative flex aspect-square w-full max-w-full shrink-0 items-center justify-center overflow-hidden bg-gray-50 md:max-w-[min(100%,36rem)]">
+                    {displaySrc ? (
                       <Image
-                        src={img.url}
-                        alt={img.alt ?? p.title}
-                        fill
-                        className="lux-image-fade object-cover object-center transition duration-700 group-hover:scale-[1.02]"
+                        src={displaySrc}
+                        alt={img?.alt ?? p.title}
+                        width={900}
+                        height={900}
+                        className="lux-image-fade max-h-full max-w-full object-contain object-center transition duration-700 group-hover:scale-[1.02]"
                         sizes="(max-width: 768px) 100vw, 50vw"
                         priority={index === 0}
                       />
                     ) : (
-                      <div className="flex h-full min-h-[12rem] items-center justify-center text-sm text-white/35 md:min-h-[20rem]">
+                      <div className="absolute inset-0 flex items-center justify-center text-sm text-neutral-400">
                         No image
                       </div>
                     )}
